@@ -1,10 +1,8 @@
-    MODURATITY.md
-
 # Instinct de jeu et autres instincts
 
-Le jeu (ou plutôt les jeux) est un véritable instinct. Qu'est-ce qu'un instinct? une surcharge des actions de la politique par des actions instinctives, c'est à dire des actions issues de comportements stéréotypés, autrement dit de comportements "scriptés".
+Le jeu est un instinct. Qu'est-ce qu'un instinct? une surcharge des actions de la politique par des actions instinctives, c'est à dire des actions issues de comportements stéréotypés, autrement dit de comportements "scriptés".
 
-Complexifier le circuit du renforcement ne suffira pas à mettre en place l'instinct de jeu.  Certes, mon objectif est que, dans la mesure du possible, les comportements émergent du renforcement. Mais il faut pour celà qu'il y est des essais, des erreurs et des réussites enregistrés dans le dataset. Or c'est précisément des instincts comme l'instinct de jouer qui vont servir à l'enrichissement du corpus d'apprentissage.
+Complexifier le circuit du renforcement ne suffira pas à mettre en place l'instinct de jeu.  Certes, mon objectif est que, dans la mesure du possible, les comportements émergent du renforcement. Mais il faut pour celà qu'il y est des essais, des erreurs et des réussites enregistrés dans le dataset. Or c'est précisément les instincts comme l'instinct de jouer qui vont servir à l'enrichissement du corpus d'apprentissage.
 
 Les instincts et l'activation des instincts sont scriptés. De nouveaux états physiologiques sont introduits à cet usage (aggressivité, soumission, etc) sans forcément une proprioception associée (état strictement interne). A tout moment, un instinct est actif (un seul à la fois), et cet instinct calcule une action.
 
@@ -22,25 +20,30 @@ En plus des consignes motrices, un nouveau canal d'actuateur totalement contrôl
 
 Les consignes effectivement appliqués sur les actuateurs sont finalement, soit l'action instinctive, soit l'action apprise, soit une interpolation des deux.
 
-L'entrainement apprend donc à générer des consignes motrices volontaires mais aussi à décider entre les appliquer ou laisser l'instinct l'emporter.
+L'entrainement apprend donc à générer des consignes motrices volontaires mais aussi à décider entre les appliquer ou non, c'est à dire de laisser l'instinct l'emporter.
 
 Un canal de renforcement récompense le suivi des actions instinctives: le canal de confort. Actuellement le confort est bloqué sur une posture constante et neutre. Dorénavant, la posture désirée est dynamique et produite par l'instinct courant: veille = debout, somnolence = couché, jeu = ca dépend, etc.
 
-Il est important qu'au début l'instinct l'emporte sur les consignes, la policy ne doit pas bloquer l'instinct pour qu'il puisse remplir le dataset. Je propose de progressivement baisser le seuil de déclenchement (ou la pondération de l'interpolation) de l'instinct, cycle de sommeil par cycle de sommeil (prévoir un contrôle utilisateur pour ce seuil).
+Il est important que dans la première partie de la vie de l'animat, l'instinct l'emporte sur les consignes, la policy ne doit pas bloquer l'instinct pour qu'il puisse remplir le dataset. Je propose de progressivement baisser le seuil de déclenchement (ou la pondération de l'interpolation) de l'instinct, cycle de sommeil par cycle de sommeil (prévoir un contrôle utilisateur pour ce seuil).
 
 # Sommeil naturel
 
- Il faut intégrer le sommeil de façon réaliste dans la simulation. Actuellement déclenché artificiellement par l'utilisateur. L'objectif: l'envie de dormir (à distinguer de la fatigue) est un état proprioceptif qui domine au delà d'une certaine quantité de vécu (taille du journal).
+ Il faut intégrer le sommeil de façon réaliste dans la simulation. Actuellement, il est déclenché artificiellement par l'utilisateur. 
  
- Cette envie de dormir déclenche un instinct qui encourage la position couchée. Il façonne le calcul du confort (et de la douleur pour neutraliser le coût de contact corps/sol). Cet instinct l'emporte sur d'autres instincts, comme le jeu.
+ L'objectif est que l'envie de dormir (à distinguer de la fatigue) soit un instinct déclenché par un nouvel état proprioceptif, proportionnel à la quantité de vécu (taille du journal). Cet instinct l'emporte sur d'autres instincts, comme le jeu.
  
- Le cycle de sommeil se déclenche de lui-même quand l'animat est dominé par l'instinct de repos, et que les coûts sont sous un seuil, ou plutôt plusieurs seuils définis par canaux, c'est à dire un confort satisfait par la posture couchée, ainsi qu'une absence d'efforts et de mouvements.
+ L'instinct "envie de dormir" / somnolence encourage la position couchée. Il modifie la définition du confort (et de la douleur pour neutraliser le coût de contact corps/sol). 
+ 
+ Le cycle de sommeil se déclenche de lui-même quand:
+ 
+ - l'animat est dominé par la somnolence (c'est l'instinct courant)
+ - les coûts sont sous un seuil, ou plutôt plusieurs seuils définis par canaux, notamment un confort satisfait par la posture couchée, une douleur minimale ainsi qu'une absence d'efforts et de mouvements.
 
  A la sortie du sommeil, l'instinct dominant, par exemple le jeu, reprend le dessus.
 
 # Refonte architecturale pour rendre le code modulaire
 
-Système de modules pour étendre le contenu. Tous les modules dans un dossier modules sont chargés au démarrage.
+Système de modules pour étendre le contenu. Tous les modules placés dans un dossier dédié sont chargés au démarrage.
 
 Framework architectural à définir avant: framework maison (par exemple des hooks) et/ou une approche entité-role / aspects populaire dans le développement de jeux vidéo, je me rappelle plus son nom exacte.
 
